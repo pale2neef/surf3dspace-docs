@@ -1,0 +1,16 @@
+/* SURF3D Custom Styling */
+
+:root {
+  --md-primary-fg-color: #5dd9c1;
+  --md-accent-fg-color: #1a4d5c;
+}
+
+.md-typeset h1 {
+  color: #1a4d5c;
+}
+
+/* Card grid voor homepage */
+.md-typeset .grid.cards {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}

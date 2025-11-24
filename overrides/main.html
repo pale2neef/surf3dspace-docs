@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <!-- Google Translate Hidden Container (required by Google API) -->
+  <div id="google_translate_element" style="display:none;"></div>
+  
+  <!-- Custom Language Selector (stable, not affected by theme JS) -->
+  <div id="surf3d-language-selector">
+    <span class="globe-icon">🌍</span>
+    <select id="surf3d-language-select" onchange="changeLanguage(this.value)">
+      <option value="">Select language</option>
+      <option value="en">English</option>
+      <option value="nl">Nederlands</option>
+      <option value="de">Deutsch</option>
+      <option value="fr">Français</option>
+      <option value="es">Español</option>
+      <option value="it">Italiano</option>
+      <option value="mk">Македонски</option>
+      <option value="hr">Hrvatski</option>
+    </select>
+  </div>
+  
+  <!-- Original content -->
+  {{ super() }}
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  
+  <script type="text/javascript">
+    // Initialize Google Translate (hidden)
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'nl,de,fr,es,it,mk,hr',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+    
+    // Function to change language using Google's cookie method
+    function changeLanguage(lang) {
+      if (!lang) return;
+      
+      // Set the Google Translate cookie
+      var domain = window.location.hostname;
+      document.cookie = "googtrans=/en/" + lang + "; path=/; domain=" + domain;
+      document.cookie = "googtrans=/en/" + lang + "; path=/";
+      
+      // Reload the page to apply translation
+      window.location.reload();
+    }
+    
+    // On page load, check if already translated and update dropdown
+    document.addEventListener('DOMContentLoaded', function() {
+      var select = document.getElementById('surf3d-language-select');
+      if (select) {
+        // Check cookie for current language
+        var match = document.cookie.match(/googtrans=\/en\/([a-z]{2})/);
+        if (match && match[1]) {
+          select.value = match[1];
+        }
+      }
+    });
+  </script>
+  
+  <!-- Load Google Translate API -->
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  
+  <style>
+    /* ===== Custom Language Selector ===== */
+    #surf3d-language-selector {
+      position: fixed;
+      top: 70px;
+      right: 20px;
+      z-index: 9999;
+      background: linear-gradient(135deg, 
+        rgba(10, 25, 41, 0.95) 0%, 
+        rgba(26, 77, 92, 0.95) 100%);
+      padding: 10px 14px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(93, 217, 193, 0.3);
+      border: 1px solid rgba(93, 217, 193, 0.3);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+    
+    #surf3d-language-selector:hover {
+      box-shadow: 0 6px 30px rgba(93, 217, 193, 0.5);
+      transform: translateY(-2px);
+      border-color: rgba(93, 217, 193, 0.5);
+    }
+    
+    #surf3d-language-selector .globe-icon {
+      font-size: 18px;
+    }
+    
+    #surf3d-language-select {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      cursor: pointer;
+      outline: none;
+      padding: 4px 8px;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 0 center;
+      background-size: 16px;
+      padding-right: 24px;
+    }
+    
+    #surf3d-language-select:hover {
+      color: #5dd9c1;
+    }
+    
+    #surf3d-language-select option {
+      background: #1a4d5c;
+      color: #ffffff;
+      padding: 8px;
+    }
+    
+    /* Hide Google's banner */
+    .goog-te-banner-frame,
+    #goog-gt-tt,
+    .goog-te-balloon-frame {
+      display: none !important;
+    }
+    
+    body {
+      top: 0 !important;
+    }
+    
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+      #surf3d-language-selector {
+        top: auto;
+        bottom: 80px;
+        right: 15px;
+      }
+    }
+/* Hide Google Translate top bar completely */
+.skiptranslate,
+.goog-te-banner-frame {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+  </style>
+{% endblock %}

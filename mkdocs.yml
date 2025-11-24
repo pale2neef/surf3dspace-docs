@@ -1,0 +1,126 @@
+site_name: SURF3D Documentation
+site_url: https://surf3d.space
+site_description: Interactive 3D web experiences - Documentation and guides
+site_author: SURF3D 
+
+# Repository
+repo_url: https://github.com/pale2neef/surf3dspace-docs
+repo_name: SURF3DSPACE
+
+# Theme Configuration
+theme:
+  name: material
+  logo: assets/Surf3d_logo.png
+  favicon: assets/Surf3d_logo.png
+  custom_dir: overrides
+  palette:
+    # Light mode
+    - scheme: default
+      primary: cyan
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    # Dark mode
+    - scheme: slate
+      primary: teal
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+  
+  font:
+    text: Inter
+    code: Roboto Mono
+  
+  icon:
+    repo: fontawesome/brands/github
+
+
+# Custom CSS
+extra_css:
+  - stylesheets/extra.css
+
+
+# Extensions
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+
+# Plugins
+plugins:
+  - search
+  - tags
+
+# Extra
+extra:
+  social:
+    - icon: fontawesome/solid/envelope
+      link: mailto:info@surf3d.space
+    - icon: fontawesome/brands/instagram
+      link: https://www.instagram.com/surf3dspace
+    - icon: fontawesome/brands/facebook
+      link: https://www.facebook.com/61584249776312/
+  generator: false
+
+# Navigation Structure
+nav:
+  - Home: index.md
+  
+  - Getting Started:
+      - What is surf3dspace?: getting-started/what-is-surf3d.md
+      - Quick start: getting-started/quick-start.md
+      - Products & pricing: getting-started/products-pricing.md
+  
+  - Products:
+      - Overview: products/index2.md
+      - Christmas cards: products/christmas-cards.md
+      - Birthday cards: products/birthday-cards.md
+      - Business cards: products/business-cards.md
+      - 3D Infographics: products/infographics.md
+      - Product lookbook: products/lookbook.md
+  
+  - Guides:
+      - Embedding on websites: guides/embed-on-website.md
+      - FAQ: guides/faq.md
+      - Email & messaging: guides/email-messaging.md
+      - Social media sharing: guides/social-media.md
+  
+  - Support:
+      - Troubleshooting: support/troubleshooting.md
+      - Contact: support/contact.md
+
+  
+  - Legal:
+      - Terms of service: legal/terms-of-service.md
+      - Privacy policy: legal/privacy-policy.md
+
+
+# Copyright
+copyright: copyright&copy; 2025 surf3Dspace - All rights reserved
